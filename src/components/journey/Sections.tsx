@@ -315,7 +315,7 @@ export function Certifications() {
               <div className="p-3">
                 <div className="flex items-center justify-between"><span className="eyebrow">CP-{String(i + 1).padStart(2, "0")}</span><Ph show={!!c.placeholder} /></div>
                 <h3 className="mt-2 line-clamp-2 min-h-[2.75em] text-lg font-semibold leading-snug">{c.name}</h3>
-                <p className="line-clamp-2 min-h-[2.5em] text-sm leading-snug text-muted-foreground">{c.issuer}{c.date && ` · ${c.date}`}</p>
+                <p className="line-clamp-3 min-h-[3.75em] text-sm leading-snug text-muted-foreground">{c.issuer}{c.date && ` · ${c.date}`}</p>
               </div>
             </button>
           </Reveal>
