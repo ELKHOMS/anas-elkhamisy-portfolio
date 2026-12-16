@@ -194,7 +194,7 @@ export function Projects() {
                   ))}
                   <div><div className="eyebrow">Tools</div><div className="mt-2 flex flex-wrap gap-2">{open.tools.map((t) => <span key={t} className="rounded border px-2 py-0.5 text-xs">{t}</span>)}</div></div>
                 </div>
-                {open.screenshots.length > 0 && <div className="mt-8 grid grid-cols-2 gap-3">{open.screenshots.map((s) => <img key={s} src={s} alt="" loading="lazy" className="rounded border" />)}</div>}
+                {open.screenshots.length > 0 && <div className="mt-8 grid grid-cols-2 gap-3">{open.screenshots.map((s, i) => <img key={s} src={s} alt={`${open.title} screenshot ${i + 1}`} loading="lazy" className="rounded border" />)}</div>}
                 <div className="mt-10 flex flex-wrap gap-3">
                   {open.github && <a href={open.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm hover:border-primary"><Github className="h-4 w-4" /> Repository</a>}
                   {open.demo && <a href={open.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground">Live demo <ArrowUpRight className="h-4 w-4" /></a>}

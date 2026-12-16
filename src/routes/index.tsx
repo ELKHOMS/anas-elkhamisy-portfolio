@@ -3,18 +3,36 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import hero from "@/assets/hero-road.jpg";
 import { Road } from "@/components/journey/Road";
-import { STATIONS, About, Skills, Projects, Services, Certifications, Experience, Education, Contact } from "@/components/journey/Sections";import { profile } from "@/content/portfolio";
+import { STATIONS, About, Skills, Projects, Services, Certifications, Experience, Education, Contact } from "@/components/journey/Sections";
+import { profile } from "@/content/portfolio";
+
+const SITE_URL = "https://anas-elkhamisy-portfolio.234anas234.workers.dev";
+const SHARE_TITLE = "Anas Elkhamisy | Data Analyst Portfolio";
+const SHARE_DESCRIPTION =
+  "Data analysis projects in SQL, Python, Excel and Power BI: Cairo Metro, Netflix, Airline and Bike Shop. Open to internship opportunities.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Anas Elkhamisy — The Journey | Data Analyst Portfolio" },
       { name: "description", content: "An interactive road-trip portfolio of Anas Elkhamisy, aspiring data analyst and computer science student from Damietta, Egypt." },
-      { property: "og:title", content: "Anas Elkhamisy — The Journey" },
-      { property: "og:description", content: "Data, ideas & the journey between them. Explore projects, skills and milestones." },
+      { property: "og:title", content: SHARE_TITLE },
+      { property: "og:description", content: SHARE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Anas Elkhamisy" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Anas Elkhamisy — Data Analyst Portfolio" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SHARE_TITLE },
+      { name: "twitter:description", content: SHARE_DESCRIPTION },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "author", content: "Anas Elkhamisy" },
+      { name: "theme-color", content: "#101114" },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Index,
 });
