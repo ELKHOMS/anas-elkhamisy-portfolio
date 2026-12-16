@@ -165,15 +165,15 @@ export function Projects() {
           </div>
         </button>
       </Reveal>
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
+      <div className="mt-6 grid auto-rows-fr gap-6 md:grid-cols-3">
         {rest.map((p, i) => (
-          <Reveal key={p.title} delay={i * 100}>
-            <button onClick={() => setOpen(p)} className="group w-full overflow-hidden rounded-lg border bg-card text-left transition-transform hover:-translate-y-1">
-              <div className="aspect-[4/3] overflow-hidden"><Cover p={p} /></div>
-              <div className="p-6">
-                <div className="flex items-center justify-between gap-2"><span className="eyebrow">{p.category}</span><Ph show={!!p.placeholder} /></div>
-                <h3 className="mt-3 font-display text-3xl">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
+          <Reveal key={p.title} delay={i * 100} className="h-full">
+            <button onClick={() => setOpen(p)} className="group flex h-full w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-transform hover:-translate-y-1">
+              <div className="aspect-[4/3] w-full shrink-0 overflow-hidden"><Cover p={p} /></div>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center justify-between gap-2"><span className="eyebrow line-clamp-1">{p.category}</span><Ph show={!!p.placeholder} /></div>
+                <h3 className="mt-3 line-clamp-2 min-h-[2.5em] font-display text-3xl leading-tight">{p.title}</h3>
+                <p className="mt-2 line-clamp-3 min-h-[4.5em] text-sm leading-normal text-muted-foreground">{p.summary}</p>
               </div>
             </button>
           </Reveal>
@@ -305,17 +305,17 @@ export function Certifications() {
   return (
     <Station id="certifications" n={4}>
       <Title sub="Courses, training and certifications — each one a checkpoint passed.">The Checkpoints</Title>
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {certificates.map((c, i) => (
-          <Reveal key={i} delay={i * 80}>
-            <button onClick={() => setOpen(c)} className="group w-full rounded-lg border bg-card p-3 text-left transition-transform hover:-translate-y-1">
-              <div className="placeholder-art flex aspect-[4/3] items-center justify-center overflow-hidden rounded border">
+          <Reveal key={i} delay={i * 80} className="h-full">
+            <button onClick={() => setOpen(c)} className="group flex h-full w-full flex-col rounded-lg border bg-card p-3 text-left transition-transform hover:-translate-y-1">
+              <div className="placeholder-art flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden rounded border">
                 {c.image ? <img src={c.image} alt={c.name} loading="lazy" className="h-full w-full object-cover" /> : <Award className="h-10 w-10 text-muted-foreground" strokeWidth={1} />}
               </div>
               <div className="p-3">
                 <div className="flex items-center justify-between"><span className="eyebrow">CP-{String(i + 1).padStart(2, "0")}</span><Ph show={!!c.placeholder} /></div>
-                <h3 className="mt-2 text-lg font-semibold">{c.name}</h3>
-                <p className="text-sm text-muted-foreground">{c.issuer}{c.date && ` · ${c.date}`}</p>
+                <h3 className="mt-2 line-clamp-2 min-h-[2.75em] text-lg font-semibold leading-snug">{c.name}</h3>
+                <p className="line-clamp-2 min-h-[2.5em] text-sm leading-snug text-muted-foreground">{c.issuer}{c.date && ` · ${c.date}`}</p>
               </div>
             </button>
           </Reveal>
