@@ -60,27 +60,27 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Data Analysis",
     skills: [
-      { name: "Python", description: "Cleaning, exploring and analysing data with pandas and friends. — edit", projects: ["Cairo Metro Data Analysis", "Crop Yield Prediction"] },
-      { name: "SQL", description: "Querying and shaping relational data. — edit", projects: ["Sales Data Analysis & BI"] },
-      { name: "Microsoft Excel", description: "Spreadsheets, pivots and quick analysis. — edit", projects: ["Sales Data Analysis & BI"] },
-      { name: "Power BI", description: "Building interactive dashboards. — edit", projects: ["Sales Data Analysis & BI"] },
-      { name: "Tableau", description: "Visual exploration and storytelling. — edit", projects: [] },
+      { name: "Python", description: "Cleaning, exploring and aggregating data with pandas, and building small machine-learning apps.", projects: ["Cairo Metro Data Analysis", "Crop Yield Prediction"] },
+      { name: "SQL", description: "Writing queries with joins, aggregations and CTEs to answer business questions.", projects: ["Cairo Metro Data Analysis"] },
+      { name: "Microsoft Excel", description: "Pivot tables, KPI summaries and interactive dashboards.", projects: ["Netflix Data Analysis", "Airline Data Analysis", "Cairo Metro Data Analysis"] },
+      { name: "Power BI", description: "Building interactive multi-page dashboards with filters and drill-downs.", projects: ["Cairo Metro Data Analysis", "Airline Data Analysis", "Bike Shop Sales Analysis"] },
+      { name: "Tableau", description: "Visual exploration and storytelling with data.", projects: [] },
     ],
   },
   {
     title: "Programming & Databases",
     skills: [
-      { name: "Python Programming", description: "General-purpose scripting and problem solving. — edit", projects: [] },
-      { name: "SQL Server", description: "Working with Microsoft SQL Server databases. — edit", projects: [] },
-      { name: "Database Fundamentals", description: "Modelling, keys, normalisation. — edit", projects: [] },
+      { name: "Python Programming", description: "Scripting and problem solving, from CS50x exercises to data pipelines.", projects: [] },
+      { name: "SQL Server", description: "Working with Microsoft SQL Server databases.", projects: [] },
+      { name: "Database Fundamentals", description: "Data modelling, keys and normalisation.", projects: [] },
     ],
   },
   {
     title: "Additional Interests",
     skills: [
-      { name: "Software Development", description: "Building small tools and apps. — edit", projects: [] },
-      { name: "Data Storytelling", description: "Explaining findings clearly to any audience. — edit", projects: [] },
-      { name: "Business Intelligence", description: "Turning data into decisions. — edit", projects: [] },
+      { name: "Software Development", description: "Building small web and mobile apps with HTML, CSS, JavaScript and Flutter.", projects: [] },
+      { name: "Data Storytelling", description: "Explaining findings clearly to any audience.", projects: [] },
+      { name: "Business Intelligence", description: "Turning data into decisions with KPIs and dashboards.", projects: [] },
     ],
   },
 ];
@@ -90,21 +90,53 @@ export type Project = {
   summary: string; problem: string; solution: string; tools: string[];
   findings: string; github: string; demo: string; video: string; placeholder?: boolean;
 };
-const todo = "Placeholder — describe this in your own words.";
 export const projects: Project[] = [
-  { title: "Cairo Metro Data Analysis", category: "Data Analysis", cover: "/projects/metro-cover.png", screenshots: ["/projects/metro-1.png", "/projects/metro-2.png"], summary: "Exploring Cairo Metro data to understand how the network is used.", problem: todo, solution: todo, tools: ["Python", "Pandas", "Visualization"], findings: todo, github: "", demo: "", video: "", placeholder: true },
-  { title: "Netflix Data Analysis", category: "Data Analysis", cover: "/projects/netflix-1.png", screenshots: ["/projects/netflix-1.png", "/projects/netflix-2.png", "/projects/netflix-3.png", "/projects/netflix-4.png"], summary: "Exploring Netflix data and turning it into insights using Excel.", problem: todo, solution: todo, tools: ["Excel"], findings: todo, github: "", demo: "", video: "", placeholder: true },
-  { title: "Airline Data Analysis", category: "Business Intelligence", cover: "/projects/airline-powerbi-1.png", screenshots: ["/projects/airline-powerbi-1.png", "/projects/airline-powerbi-2.png", "/projects/airline-powerbi-3.png", "/projects/airline-excel-1.png", "/projects/airline-excel-2.png"], summary: "Analysing airline data and presenting it through Excel and Power BI dashboards.", problem: todo, solution: todo, tools: ["Excel", "Power BI"], findings: todo, github: "", demo: "", video: "", placeholder: true },
-  { title: "Bike Shop Sales Analysis", category: "Business Intelligence", cover: "/projects/bike-1.png", screenshots: ["/projects/bike-1.png", "/projects/bike-2.png", "/projects/bike-3.png"], summary: "Analysing sales of a bicycle and accessories shop to find the best-selling products and trends.", problem: todo, solution: todo, tools: ["Excel", "Power BI"], findings: todo, github: "", demo: "", video: "", placeholder: true },
+  {
+    title: "Cairo Metro Data Analysis", category: "Data Analysis · Team project", cover: "/projects/metro-cover.png", screenshots: ["/projects/metro-1.png", "/projects/metro-2.png"],
+    summary: "Analysing a full year of Cairo Metro trips to understand ridership, revenue and delays across the network.",
+    problem: "How busy is the Cairo Metro, where do delays happen, and how do ridership and revenue change through 2024? The goal was one clear view of the network by line, station and month.",
+    solution: "With my team, I answered ten business questions in SQL, built aggregation tables in Python (pandas), summarised monthly KPIs in Excel and built a five-page Power BI dashboard: Overview, Station Map, Time Intelligence, Revenue Analysis and Service Reliability.",
+    findings: "The 2024 data covers 862,573 trips, 22.4M passengers and 276.9M EGP in revenue, with an average ticket of 12.37 EGP. Ridership swings from month to month, with the sharpest drop in June (−22.1%).",
+    tools: ["SQL", "Python", "Pandas", "Excel", "Power BI"],
+    github: "https://github.com/zainabgamal501-sys/Deep-analysis-of-Cairo-metro", demo: "", video: "",
+  },
+  {
+    title: "Netflix Data Analysis", category: "Data Analysis", cover: "/projects/netflix-1.png", screenshots: ["/projects/netflix-1.png", "/projects/netflix-2.png", "/projects/netflix-3.png", "/projects/netflix-4.png"],
+    summary: "Exploring the Netflix catalogue in an interactive Excel dashboard.",
+    problem: "Netflix has thousands of titles. The goal was to see what kind of content it offers, where it comes from and how the catalogue grew over the years.",
+    solution: "Built an interactive Excel dashboard on the Netflix titles dataset, with year slicers, KPI cards and separate pages for TV shows, movies and reports.",
+    findings: "The catalogue holds 8,805 titles across 36 genres, and about 70% of them are movies. The United States produces the most titles by far (3,688), new additions grew fast from 2015 to a peak around 2019, and dramas, comedies and action & adventure are the largest genres.",
+    tools: ["Excel"],
+    github: "", demo: "", video: "",
+  },
+  {
+    title: "Airline Data Analysis", category: "Business Intelligence", cover: "/projects/airline-powerbi-1.png", screenshots: ["/projects/airline-powerbi-1.png", "/projects/airline-powerbi-2.png", "/projects/airline-powerbi-3.png", "/projects/airline-excel-1.png", "/projects/airline-excel-2.png"],
+    summary: "Finding what drives flight ticket prices, with Excel and Power BI dashboards.",
+    problem: "Flight prices vary a lot. The goal was to find what drives them: the airline, the class, the number of stops and how early the ticket is booked.",
+    solution: "Explored the data in Excel, then built a Power BI report with filters for airline, route, class and stops, and pages for an overview and price & booking analysis.",
+    findings: "The data covers about 300K flights with an average price of 20.9K. Vistara and Air India are the most expensive airlines, about 69% of seats are economy and most flights have one stop. Prices are highest in the last days before a flight and drop sharply for tickets booked a few weeks ahead.",
+    tools: ["Excel", "Power BI"],
+    github: "", demo: "", video: "",
+  },
+  {
+    title: "Bike Shop Sales Analysis", category: "Business Intelligence", cover: "/projects/bike-1.png", screenshots: ["/projects/bike-1.png", "/projects/bike-2.png", "/projects/bike-3.png"],
+    summary: "Analysing sales of a bicycle and accessories shop to find the best-selling products and trends.",
+    problem: "A bike and accessories shop needed to know which products, categories and regions bring in the most sales, and how sales move through the year.",
+    solution: "Built a three-page Power BI dashboard (Overview, Product Performance, Operations & Shipping) with filters for year, month, product category and territory.",
+    findings: "Sales reached $30.09M from about 23.6K orders. Bikes bring in $24.23M, about 80% of the total, Canada is the top territory ($10.6M) and Mountain-200 models lead the top-10 products.",
+    tools: ["Excel", "Power BI"],
+    github: "", demo: "", video: "",
+  },
 ];
 
 export type Certificate = { name: string; issuer: string; date: string; skills: string[]; image: string; url: string; placeholder?: boolean; extra?: { label: string; image: string }[] };export const certificates: Certificate[] = [
+  { name: "Data Analysis Track – NTI Creativa", issuer: "NTI – Creativa Innovation Hubs", date: "Jul 2026 – Sep 2026", skills: ["Excel", "Power BI", "SQL", "Data Cleaning", "Data Visualization"], image: "/certs/nti-creativa.png", url: "" },
   { name: "Summer Internship", issuer: "General Authority for Investment and Free Zones (GAFI)", date: "Jul 2026 – Aug 2026", skills: ["Administrative Support", "Business Support", "Investment & Free Zones"], image: "/certs/gafi.png", url: "" },
   { name: "Summer Internships Program – Data Analysis", issuer: "NTI", date: "Aug 2026", skills: ["Excel", "Power BI", "Tableau", "Python", "SQL", "Machine Learning Fundamentals"], image: "/certs/nti-summer.png", url: "" },
-  { name: "Data Analysis Track", issuer: "NTI – Creativa Innovation Hubs", date: "Jul 2026 – Sep 2026", skills: ["Excel", "Power BI", "SQL", "Data Cleaning", "Data Visualization"], image: "/certs/nti-creativa.png", url: "" },
   { name: "Computer & Networking Training", issuer: "Damietta Port", date: "Aug 2026", skills: ["Computer Hardware", "Networking Fundamentals", "Network Infrastructure"], image: "/certs/damietta-port.png", url: "" },
-  { name: "Data Analysis Track", issuer: "DEPI", date: "Dec 2025 – Aug 2026", skills: ["Python", "SQL", "Excel", "Power BI", "Data Cleaning", "Data Visualization"], image: "/certs/depi.png", extra: [{ label: "English Certificate", image: "/certs/depi-english.png" }, { label: "Team Leader Certificate", image: "/certs/depi-teamleader.png" }], url: "" },  { name: "Front-End Trainee", issuer: "IEEE", date: "Jul 2025 – Aug 2025", skills: ["HTML", "CSS", "JavaScript", "Responsive Design"], image: "/certs/ieee.png", url: "" },
+  { name: "Data Analysis Track – DEPI", issuer: "DEPI", date: "Dec 2025 – Aug 2026", skills: ["Python", "SQL", "Excel", "Power BI", "Data Cleaning", "Data Visualization"], image: "/certs/depi.png", extra: [{ label: "English Certificate", image: "/certs/depi-english.png" }, { label: "Team Leader Certificate", image: "/certs/depi-teamleader.png" }], url: "" },
   { name: "Flutter Trainee", issuer: "GDG", date: "Aug 2025 – Sep 2025", skills: ["Flutter", "Dart", "Mobile UI"], image: "/certs/gdg-flutter.png", url: "" },
+  { name: "Front-End Trainee", issuer: "IEEE", date: "Jul 2025 – Aug 2025", skills: ["HTML", "CSS", "JavaScript", "Responsive Design"], image: "/certs/ieee.png", url: "" },
   { name: "UI/UX Trainee", issuer: "NTI", date: "Jun 2025 – Jul 2025", skills: ["Figma", "Wireframing", "Prototyping"], image: "/certs/nti-uiux.png", url: "" },
   { name: "CS50x Student", issuer: "ITI", date: "Jan 2025 – Mar 2025", skills: ["C", "Python", "Problem Solving", "Algorithms"], image: "/certs/cs50x.png", url: "" },
 ];
@@ -183,7 +215,7 @@ description:
 ];export const education = {
   institution: "Damietta University",
   degree: "Bachelor's degree",
-  field: "Computer Science",
+  field: "Computer Science and Artificial Intelligence",
   start: "2024",
   graduation: "2028",
   coursework: ["Data Structures", "Databases", "Statistics", "Machine Learning"],

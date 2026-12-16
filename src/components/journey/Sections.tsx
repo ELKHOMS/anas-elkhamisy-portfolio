@@ -262,7 +262,7 @@ const services = [
 export function Services() {
   return (
     <Station id="services" n={3}>
-      <Title sub="How I can help turn your data into decisions.">Services I Offer</Title>
+      <Title sub="The kind of data work I can take on for a team or a project.">What I Can Do</Title>
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {services.map((s, i) => {
           const Icon = s.icon;

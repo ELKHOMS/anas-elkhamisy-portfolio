@@ -113,8 +113,8 @@ function Index() {
           <About />
           <Skills />
           <Projects />
-          <Certifications />
           <Services />
+          <Certifications />
           <Experience />
           <Education />
           <Contact />
