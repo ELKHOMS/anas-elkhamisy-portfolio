@@ -129,6 +129,125 @@ export const projects: Project[] = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────
+// PROJECTS BUILT FROM SCRATCH (code on GitHub).
+// To add one: copy a block below, put its images in public/projects/gh/,
+// and leave demo as "" if it has no live demo.
+// group decides which filter button shows it.
+// ─────────────────────────────────────────────────────────────
+export type GithubProjectGroup = "Machine Learning" | "Data Apps" | "Full-Stack" | "SQL & Excel" | "Web";
+export const githubProjectGroups: GithubProjectGroup[] = ["Machine Learning", "Data Apps", "Full-Stack", "SQL & Excel", "Web"];
+export type GithubProject = {
+  title: string; group: GithubProjectGroup; cover: string; screenshots: string[];
+  summary: string; result: string; highlights: string[]; tools: string[];
+  github: string; demo: string; demoLabel?: string; dataNote?: string;
+};
+export const githubProjects: GithubProject[] = [
+  {
+    title: "AI Data Analyst Agent", group: "Data Apps",
+    cover: "/projects/gh/ai-analyst-1.webp", screenshots: ["/projects/gh/ai-analyst-1.webp", "/projects/gh/ai-analyst-2.webp", "/projects/gh/ai-analyst-3.webp", "/projects/gh/ai-analyst-4.webp"],
+    summary: "Upload a CSV, Excel or JSON file and get a full first-pass analysis, then ask questions in plain English.",
+    result: "Every answer comes with its chart and the exact SQL behind it, so each number can be checked. 52 automated tests.",
+    highlights: ["Data quality score (0-100) and a logged cleaning pipeline", "Automatic charts, trends with p-values and anomaly detection", "Plain-English questions turned into read-only DuckDB SQL", "Exports: cleaned data, Excel workbook and an HTML report"],
+    tools: ["Python", "Pandas", "DuckDB", "Streamlit", "Plotly", "scikit-learn"],
+    github: "https://github.com/ELKHOMS/ai-data-analyst-agent", demo: "https://elkhoms-ai-data-analyst.streamlit.app",
+  },
+  {
+    title: "Fraud Detection & Financial Security", group: "Machine Learning",
+    cover: "/projects/gh/fraud-1.webp", screenshots: ["/projects/gh/fraud-1.webp", "/projects/gh/fraud-2.webp", "/projects/gh/fraud-3.webp", "/projects/gh/fraud-4.webp"],
+    summary: "A fraud-detection platform for card transactions: model comparison, a 0-100 risk score, explanations and an alert queue.",
+    result: "On held-out data (284,807 real transactions, 0.17% fraud) it caught 57 of 75 frauds with 88% precision. PR-AUC 0.791.",
+    highlights: ["5 models compared on a time-based split; threshold chosen by money saved", "SHAP explanation for every score", "Alert queue with a status workflow for analysts", "FastAPI REST API, Streamlit dashboard and a CLI"],
+    tools: ["Python", "XGBoost", "scikit-learn", "SHAP", "FastAPI", "Streamlit"],
+    github: "https://github.com/ELKHOMS/fraud-detection-financial-security", demo: "",
+  },
+  {
+    title: "Customer Churn Prediction", group: "Machine Learning",
+    cover: "/projects/gh/churn-1.webp", screenshots: ["/projects/gh/churn-1.webp", "/projects/gh/churn-2.webp", "/projects/gh/churn-3.webp", "/projects/gh/churn-4.webp"],
+    summary: "Predicts which telecom customers are likely to leave, explains why for each one, and suggests a retention action.",
+    result: "ROC-AUC 0.846 on a held-out test set; it finds 74% of the customers who churn (IBM Telco data, 7,043 customers).",
+    highlights: ["4 models compared with 5-fold cross-validation", "Per-customer reasons with SHAP", "Decision threshold chosen from a profit calculator", "Interactive Streamlit app"],
+    tools: ["Python", "scikit-learn", "XGBoost", "SHAP", "Streamlit"],
+    github: "https://github.com/ELKHOMS/customer-churn-prediction", demo: "https://elkhoms-churn-prediction.streamlit.app",
+  },
+  {
+    title: "Egypt Job Market Intelligence", group: "Data Apps",
+    cover: "/projects/gh/egypt-jobs-1.webp", screenshots: ["/projects/gh/egypt-jobs-1.webp", "/projects/gh/egypt-jobs-2.webp", "/projects/gh/egypt-jobs-3.webp", "/projects/gh/egypt-jobs-4.webp"],
+    summary: "Turns raw job postings into structured data and answers: which skills are in demand, for which roles, where and at what salary.",
+    result: "Skill taxonomy of 75+ skills, salaries in EGP per month by role and level, and a career advisor. 73 tests on SQLite and PostgreSQL.",
+    highlights: ["Parses role, skills, experience, salary, location (incl. Arabic names) and work mode", "Relational database with SQLAlchemy", "Streamlit dashboard, FastAPI API and a CLI", "Imports the public WUZZUF postings export"],
+    tools: ["Python", "PostgreSQL", "SQLAlchemy", "FastAPI", "Streamlit"],
+    github: "https://github.com/ELKHOMS/egypt-job-market-intelligence", demo: "https://elkhoms-egypt-jobs.streamlit.app",
+    dataNote: "The demo opens on a clearly labelled synthetic sample.",
+  },
+  {
+    title: "YouTube Analytics Platform", group: "Data Apps",
+    cover: "/projects/gh/youtube-1.webp", screenshots: ["/projects/gh/youtube-1.webp", "/projects/gh/youtube-2.webp", "/projects/gh/youtube-3.webp", "/projects/gh/youtube-4.webp"],
+    summary: "Shows creators which videos over-perform and why, which titles and formats work, when to publish and how fast the channel grows.",
+    result: "Every finding comes with the number of videos behind it and a significance test, so a real pattern can be told from luck.",
+    highlights: ["Works with the YouTube Data API, a YouTube Studio export or CSV/Excel", "Fair comparison of videos of different ages", "Growth from saved snapshots and a 30-day projection", "View forecast for a planned video, with its measured error"],
+    tools: ["Python", "Pandas", "SciPy", "Streamlit", "FastAPI", "YouTube API"],
+    github: "https://github.com/ELKHOMS/youtube-analytics-platform", demo: "https://elkhoms-youtube-analytics.streamlit.app",
+    dataNote: "The demo opens on a synthetic sample channel.",
+  },
+  {
+    title: "Smart Business Analytics SaaS", group: "Full-Stack",
+    cover: "/projects/gh/saas-1.webp", screenshots: ["/projects/gh/saas-1.webp", "/projects/gh/saas-2.webp", "/projects/gh/saas-3.webp", "/projects/gh/saas-4.webp"],
+    summary: "A multi-company analytics web app: a business imports its sales file and gets KPIs, a monthly P&L, product and customer analysis and a forecast.",
+    result: "6-month Holt-Winters revenue forecast with an honest back-test (4.3% error on the demo company). 39 backend and frontend tests.",
+    highlights: ["Company data isolated, with admin, analyst and viewer roles", "RFM customer segments and product status (star, loss-making, declining)", "Rule-based recommendations that quote their numbers", "Excel import with validation and Excel report export"],
+    tools: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Pandas", "Recharts"],
+    github: "https://github.com/ELKHOMS/smart-business-analytics-saas", demo: "",
+    dataNote: "The demo company's orders are synthetic.",
+  },
+  {
+    title: "University Management System", group: "Full-Stack",
+    cover: "/projects/gh/university-1.webp", screenshots: ["/projects/gh/university-1.webp", "/projects/gh/university-2.webp"],
+    summary: "A university portal where students, instructors and admins each get their own dashboard.",
+    result: "Real registrar rules in one tested service layer: prerequisites, seat limits, timetable clashes, credit limits, GPA. 47 tests.",
+    highlights: ["Course registration with live rule checks", "Weighted grading, GPA and PDF transcripts", "Attendance and Excel reports", "Audit log and sign-in lockout"],
+    tools: ["Django", "PostgreSQL", "Python", "Bootstrap"],
+    github: "https://github.com/ELKHOMS/university-management-system", demo: "",
+    dataNote: "All people and marks in the demo are synthetic.",
+  },
+  {
+    title: "LearnPath: AI Learning Platform", group: "Full-Stack",
+    cover: "/projects/gh/learnpath-1.webp", screenshots: ["/projects/gh/learnpath-1.webp", "/projects/gh/learnpath-2.webp"],
+    summary: "A learning platform that adapts to the learner: right-difficulty quizzes, spaced repetition, weak-topic detection and a weekly planner.",
+    result: "28 lessons, 70 questions and 3 auto-graded SQL assignments across Data Analyst, ML and Software paths. 35 tests.",
+    highlights: ["Adaptive quizzes that target about 70% success", "SM-2 spaced repetition of missed questions", "Certificates with a public verification link", "Offline study assistant, optional AI tutor"],
+    tools: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Python", "Bootstrap"],
+    github: "https://github.com/ELKHOMS/ai-learning-platform", demo: "",
+  },
+  {
+    title: "SQL Sales Case Study", group: "SQL & Excel",
+    cover: "/projects/gh/sql-1.webp", screenshots: ["/projects/gh/sql-1.webp", "/projects/gh/sql-2.webp", "/projects/gh/sql-3.webp"],
+    summary: "14 business questions about a digital music store, each answered with one SQL query.",
+    result: "Found that 4 countries bring 52.1% of revenue and 43% of tracks never sold. Every number is checked by tests.",
+    highlights: ["CTEs and window functions: LAG, RANK, NTILE, running totals", "Cohort retention and RFM segments in SQL", "Pareto analysis by country", "Results tables in the repo"],
+    tools: ["SQL", "SQLite", "Python"],
+    github: "https://github.com/ELKHOMS/sql-sales-case-study", demo: "https://github.com/ELKHOMS/sql-sales-case-study/blob/main/results/results.md", demoLabel: "See the results",
+  },
+  {
+    title: "MENA Electricity Excel Dashboard", group: "SQL & Excel",
+    cover: "/projects/gh/mena-1.webp", screenshots: ["/projects/gh/mena-1.webp"],
+    summary: "An interactive Excel dashboard on how 12 Middle East and North Africa countries make their electricity, 2000-2024.",
+    result: "Pick a country and two years and every tile and chart recalculates: formulas only, no macros. Egypt: 81% gas, 11.2% renewables in 2024.",
+    highlights: ["Real public data from Our World in Data", "KPI tiles, generation-mix table and 4 linked charts", "SUMIFS, INDEX/MATCH, data validation, conditional formatting", "Figures checked against a separate pandas calculation"],
+    tools: ["Excel", "Python"],
+    github: "https://github.com/ELKHOMS/mena-electricity-excel-dashboard", demo: "https://github.com/ELKHOMS/mena-electricity-excel-dashboard/blob/main/MENA_Electricity_Dashboard.xlsx", demoLabel: "Get the workbook",
+  },
+  {
+    title: "Tilawa: Quran Listening Site", group: "Web",
+    cover: "", screenshots: [],
+    summary: "A site for listening to the whole Quran by over 200 reciters, with the Mushaf text, adhkar and live radio.",
+    result: "Live on GitHub Pages: search finds any surah or reciter in one box.",
+    highlights: ["Recitations and reciter list from public Quran audio APIs", "Mushaf text alongside the audio", "Installable on the phone (web app manifest)", "Plain HTML, CSS and JavaScript, no build step"],
+    tools: ["JavaScript", "HTML", "CSS", "REST APIs"],
+    github: "https://github.com/ELKHOMS/tilawa", demo: "https://elkhoms.github.io/tilawa/",
+  },
+];
+
 export type Certificate = { name: string; issuer: string; date: string; skills: string[]; image: string; url: string; placeholder?: boolean; extra?: { label: string; image: string }[] };export const certificates: Certificate[] = [
   { name: "Data Analysis Track – NTI Creativa", issuer: "NTI – Creativa Innovation Hubs", date: "Jul 2026 – Sep 2026", skills: ["Excel", "Power BI", "SQL", "Data Cleaning", "Data Visualization"], image: "/certs/nti-creativa.png", url: "" },
   { name: "Summer Internship", issuer: "General Authority for Investment and Free Zones (GAFI)", date: "Jul 2026 – Aug 2026", skills: ["Administrative Support", "Business Support", "Investment & Free Zones"], image: "/certs/gafi.png", url: "" },

@@ -9,7 +9,7 @@ import { profile } from "@/content/portfolio";
 const SITE_URL = "https://anas-elkhamisy-portfolio.234anas234.workers.dev";
 const SHARE_TITLE = "Anas Elkhamisy | Data Analyst Portfolio";
 const SHARE_DESCRIPTION =
-  "Data analysis projects in SQL, Python, Excel and Power BI: Cairo Metro, Netflix, Airline and Bike Shop. Open to internship opportunities.";
+  "Data analysis and machine-learning projects in Python, SQL, Excel and Power BI, with code on GitHub and live demos: fraud detection, churn prediction, an AI data analyst, Cairo Metro and more. Open to internship opportunities.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

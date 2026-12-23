@@ -5,7 +5,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { profile, contact, skillGroups, projects, certificates, milestones, education, type Project, type Certificate, type Skill } from "@/content/portfolio";
+import { profile, contact, skillGroups, projects, githubProjects, githubProjectGroups, certificates, milestones, education, type Project, type GithubProject, type Certificate, type Skill } from "@/content/portfolio";
 
 export const STATIONS = [
   { id: "about", label: "About", name: "The Driver", Icon: User },
@@ -179,6 +179,7 @@ export function Projects() {
           </Reveal>
         ))}
       </div>
+      <BuiltFromScratch />
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto p-0">
           {open && (
@@ -207,6 +208,99 @@ export function Projects() {
         </DialogContent>
       </Dialog>
     </Station>
+  );
+}
+
+
+/* Projects built from scratch, with code on GitHub (data: githubProjects in content/portfolio.ts) */
+function GhCover({ p }: { p: GithubProject }) {
+  return p.cover ? (
+    <img src={p.cover} alt={`${p.title} preview`} loading="lazy" className="h-full w-full bg-white object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+  ) : (
+    <div className="placeholder-art flex h-full w-full items-end justify-between p-6 transition-transform duration-700 group-hover:scale-105">
+      <span className="font-display text-7xl text-foreground/15">{p.title.split(/[\s:]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("")}</span>
+      <span className="eyebrow">{p.group}</span>
+    </div>
+  );
+}
+
+function GhLinks({ p, size = "sm" }: { p: GithubProject; size?: "sm" | "md" }) {
+  const pad = size === "md" ? "px-4 py-2" : "px-3 py-1.5";
+  return (
+    <div className="flex flex-wrap gap-2">
+      <a href={p.github} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-md border ${pad} text-sm transition-colors hover:border-primary hover:text-primary`}><Github className="h-4 w-4" /> Code</a>
+      {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-md bg-primary ${pad} text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5`}>{p.demoLabel ?? "Live demo"} <ArrowUpRight className="h-4 w-4" /></a>}
+    </div>
+  );
+}
+
+function BuiltFromScratch() {
+  const [filter, setFilter] = useState<string>("All");
+  const [open, setOpen] = useState<GithubProject | null>(null);
+  const groups = ["All", ...githubProjectGroups.filter((g) => githubProjects.some((p) => p.group === g))];
+  const shown = filter === "All" ? githubProjects : githubProjects.filter((p) => p.group === filter);
+  const live = githubProjects.filter((p) => p.demo && !p.demoLabel).length;
+  return (
+    <div className="mt-28" id="built-from-scratch">
+      <Reveal>
+        <div className="road-sign"><Github className="h-3.5 w-3.5" /> Open source · {githubProjects.length} projects · {live} live demos</div>
+        <h3 className="mt-6 font-display text-4xl leading-[0.95] md:text-6xl">Engines built from scratch</h3>
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">End-to-end apps, models and analyses I designed, built and tested myself. Read the code on GitHub or try the live demos.</p>
+      </Reveal>
+      <Reveal delay={80}>
+        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          {groups.map((g) => (
+            <button key={g} role="tab" aria-selected={filter === g} onClick={() => setFilter(g)}
+              className={`rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors ${filter === g ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:border-primary hover:text-foreground"}`}>
+              {g}
+            </button>
+          ))}
+        </div>
+      </Reveal>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {shown.map((p) => (
+          <article key={p.title} className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-transform hover:-translate-y-1">
+            <button onClick={() => setOpen(p)} className="relative aspect-[16/9] w-full shrink-0 overflow-hidden text-left" aria-label={`Open ${p.title}`}>
+              <GhCover p={p} />
+              {p.demo && !p.demoLabel && <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded bg-background/85 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-primary backdrop-blur"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Live</span>}
+            </button>
+            <div className="flex flex-1 flex-col p-6">
+              <span className="eyebrow">{p.group}</span>
+              <button onClick={() => setOpen(p)} className="mt-3 text-left"><h4 className="font-display text-3xl leading-tight transition-colors hover:text-primary">{p.title}</h4></button>
+              <p className="mt-2 text-sm leading-normal text-muted-foreground">{p.summary}</p>
+              <p className="mt-4 border-l-2 border-primary pl-3 text-sm text-foreground/85">{p.result}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">{p.tools.map((t) => <span key={t} className="rounded border px-2 py-0.5 text-xs text-foreground/70">{t}</span>)}</div>
+              <div className="mt-auto pt-6"><GhLinks p={p} /></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
+        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto p-0">
+          {open && (
+            <div>
+              <div className="aspect-[16/8] overflow-hidden"><GhCover p={open} /></div>
+              <div className="p-8">
+                <span className="eyebrow">{open.group}</span>
+                <DialogTitle className="mt-2 font-display text-4xl font-normal">{open.title}</DialogTitle>
+                <DialogDescription className="mt-3 text-base">{open.summary}</DialogDescription>
+                <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                  <div><div className="eyebrow">Key result</div><p className="mt-2 text-sm text-foreground/80">{open.result}</p></div>
+                  <div><div className="eyebrow">What's inside</div><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-foreground/80">{open.highlights.map((h) => <li key={h}>{h}</li>)}</ul></div>
+                  <div><div className="eyebrow">Tools</div><div className="mt-2 flex flex-wrap gap-2">{open.tools.map((t) => <span key={t} className="rounded border px-2 py-0.5 text-xs">{t}</span>)}</div></div>
+                  {open.dataNote && <div><div className="eyebrow">About the data</div><p className="mt-2 text-sm text-foreground/80">{open.dataNote}</p></div>}
+                </div>
+                {open.screenshots.length > 1 && <div className="mt-8 grid grid-cols-2 gap-3">{open.screenshots.slice(1).map((s, i) => <img key={s} src={s} alt={`${open.title} screenshot ${i + 2}`} loading="lazy" className="rounded border bg-white" />)}</div>}
+                <div className="mt-10 flex flex-wrap items-center gap-3">
+                  <GhLinks p={open} size="md" />
+                  <button onClick={() => setOpen(null)} className="ml-auto inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm text-muted-foreground hover:text-foreground"><X className="h-4 w-4" /> Back to the journey</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 
