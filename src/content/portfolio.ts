@@ -300,7 +300,7 @@ export const githubProjects: GithubProject[] = [
   },
   {
     title: "Tilawa: Quran Listening Site", group: "Web",
-    cover: "", screenshots: [],
+    cover: "/projects/gh/tilawa-1.webp", screenshots: ["/projects/gh/tilawa-1.webp", "/projects/gh/tilawa-2.webp", "/projects/gh/tilawa-3.webp", "/projects/gh/tilawa-4.webp"],
     summary: "A site for listening to the whole Quran by over 200 reciters, with the Mushaf text, adhkar and live radio.",
     result: "Live on GitHub Pages: search finds any surah or reciter in one box.",
     highlights: ["Recitations and reciter list from public Quran audio APIs", "Mushaf text alongside the audio", "Installable on the phone (web app manifest)", "Plain HTML, CSS and JavaScript, no build step"],
